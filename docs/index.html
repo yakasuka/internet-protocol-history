@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="互联网核心协议演进史：从 ARPANET 到 HTTP/3 的中文资料站。">
+  <title>互联网协议演进史 · Internet Protocol History</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">IP</span>
+        <span class="brand-text">互联网协议演进史<small>Internet Protocol History</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="active" href="index.html">首页</a>
+        <a href="timeline.html">时间线</a>
+        <a href="protocols.html">协议专题</a>
+        <a href="references.html">资料索引</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">A documented history of the protocols that built the web</p>
+        <h1>互联网协议演进史</h1>
+        <p class="hero-lead">
+          从 1969 年的分组交换实验，到今天支撑全球应用的 HTTP/3 与 QUIC，
+          互联网协议的故事本质上是一部「如何在不可靠网络上建立可靠协作」的历史。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="timeline.html">浏览时间线 →</a>
+          <a class="btn btn-ghost" href="protocols.html">阅读协议专题</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-head">
+        <span class="section-no">01</span>
+        <div>
+          <h2>四个时代</h2>
+          <p>协议并非同时出现。它们在不同问题域里逐层累积，最终形成今天的网络栈。</p>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="card-year">1969 — 1983</span>
+          <h3>互联网络诞生</h3>
+          <p>ARPANET 完成首次节点通信；TCP/IP 论文发表，并在 1983 年成为 ARPANET 的唯一正式协议。</p>
+          <a href="timeline.html#era-1">查看节点 →</a>
+        </article>
+        <article class="card">
+          <span class="card-year">1983 — 1995</span>
+          <h3>命名与万维网</h3>
+          <p>DNS 取代集中式 hosts 表；CERN 提出万维网，HTTP 与浏览器让互联网走向公众。</p>
+          <a href="timeline.html#era-2">查看节点 →</a>
+        </article>
+        <article class="card">
+          <span class="card-year">1995 — 2012</span>
+          <h3>商业化与标准化</h3>
+          <p>HTTP/1.1、TLS、CDN 与 WebSocket 相继成熟，Web 从文档网络演化为应用平台。</p>
+          <a href="timeline.html#era-3">查看节点 →</a>
+        </article>
+        <article class="card">
+          <span class="card-year">2012 — 至今</span>
+          <h3>性能与安全重构</h3>
+          <p>HTTP/2 与 HTTP/3 重塑传输层；TLS 1.3 减少握手延迟，加密成为默认选项。</p>
+          <a href="timeline.html#era-4">查看节点 →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-head">
+        <span class="section-no">02</span>
+        <div>
+          <h2>协议演进的三条主线</h2>
+          <p>技术细节各不相同，但驱动因素高度一致。</p>
+        </div>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <span class="principle-icon">01</span>
+          <h3>可靠性</h3>
+          <p>从 IP 的「尽力而为」到 TCP 的重传与拥塞控制，再到 QUIC 在用户态重建可靠传输，核心目标始终是在丢包链路上保持可用。</p>
+        </div>
+        <div class="principle">
+          <span class="principle-icon">02</span>
+          <h3>效率</h3>
+          <p>持久连接、管线化、多路复用、头部压缩与 0-RTT，每一次大版本升级几乎都在压缩往返次数与冗余字节。</p>
+        </div>
+        <div class="principle">
+          <span class="principle-icon">03</span>
+          <h3>信任</h3>
+          <p>DNSSEC、TLS 与证书体系把身份验证和加密从可选能力，逐步变成基础设施的默认前提。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta wrap">
+      <div>
+        <h2>从哪一层开始读？</h2>
+        <p>如果你关心「网页为什么变快了」，建议从 HTTP 专题读起；如果关心网络本身，可以从 TCP/IP 与 DNS 开始。</p>
+      </div>
+      <a class="btn btn-primary" href="protocols.html">进入协议专题 →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>互联网协议演进史 · 中文资料站</span>
+      <span>内容按 CC BY-SA 4.0 共享 · 静态站点，无追踪脚本</span>
+    </div>
+  </footer>
+</body>
+</html>

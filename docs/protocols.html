@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TCP/IP、DNS、HTTP、TLS 与 QUIC 的设计动机、关键机制与演进路径。">
+  <title>协议专题 · 互联网协议演进史</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">IP</span>
+        <span class="brand-text">互联网协议演进史<small>Internet Protocol History</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="timeline.html">时间线</a>
+        <a class="active" href="protocols.html">协议专题</a>
+        <a href="references.html">资料索引</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-hero">
+      <div class="wrap">
+        <h1>协议专题</h1>
+        <p>选取五个塑造现代互联网的关键协议族，解释它们解决了什么问题、留下了什么约束，以及后来者如何修补这些约束。</p>
+      </div>
+    </div>
+
+    <div class="wrap article" style="padding: 56px 0;">
+      <section id="tcpip">
+        <h2>TCP/IP：异构网络的共同语言</h2>
+        <p>IP 层只提供「尽力而为」的数据报投递：不保证送达、不保证顺序、也不保证不重复。这种极简设计让不同物理网络可以通过网关互联，但把可靠性问题推给了上层。</p>
+        <p>TCP 在 IP 之上补充了连接管理、序列号、确认应答、重传与拥塞控制。它把不可靠的分组流转换为面向字节的可靠流，代价是连接建立需要三次握手，丢包时会触发重传与速率调整。</p>
+        <div class="fact">关键取舍：IP 的简单性使互联网可以快速扩张；TCP 的复杂性则集中在端系统，网络核心保持相对简单。这一端到端原则影响了后续三十年的协议设计。</div>
+        <h3>演进方向</h3>
+        <ul>
+          <li>拥塞控制从早期的 Tahoe/Reno 发展到 Cubic、BBR，目标是更准确地判断「丢包」与「带宽受限」。</li>
+          <li>IPv6 扩展地址空间，并简化头部格式，但部署进度受制于兼容性与运营习惯。</li>
+          <li>QUIC 把部分拥塞控制与可靠传输逻辑搬到用户态，使算法迭代不再依赖操作系统内核。</li>
+        </ul>
+      </section>
+
+      <section id="dns">
+        <h2>DNS：把名字映射到网络</h2>
+        <p>在 DNS 之前，主机名与地址对应关系靠集中维护的 hosts 文件同步。网络规模扩大后，这种方式在一致性与运维成本上都不可持续。DNS 采用分布式、层级化的数据库：根、顶级域、权威域与递归解析器各司其职。</p>
+        <h3>设计要点</h3>
+        <ul>
+          <li><strong>层级命名空间</strong>：域名从右向左逐级授权，便于组织自治。</li>
+          <li><strong>缓存</strong>：TTL 控制记录缓存时间，在一致性与查询负载之间取得平衡。</li>
+          <li><strong>资源记录</strong>：A、AAAA、CNAME、MX、TXT 等类型让同一套系统承载多种映射需求。</li>
+        </ul>
+        <p>DNSSEC 通过数字签名验证响应来源与完整性，但部署需要整个解析链路配合，因此推进缓慢。近年来 DoT/DoH 把 DNS 查询放入加密通道，改变了传统基于端口 53 的观测与治理方式。</p>
+      </section>
+
+      <section id="http">
+        <h2>HTTP：从文档传输到应用平台</h2>
+        <p>HTTP/0.9 只有一行请求与纯文本响应。HTTP/1.0 增加头部与状态码，HTTP/1.1 通过持久连接与管线化减少连接开销，并明确缓存语义。此后的 Web 应用越来越复杂，单个页面需要几十甚至上百个资源，连接管理成为瓶颈。</p>
+        <h3>HTTP/2 的改变</h3>
+        <ul>
+          <li>二进制分帧：把消息拆为帧，允许在一条连接上交错传输多个请求。</li>
+          <li>多路复用：解决 HTTP/1.x 的队头阻塞，但 TCP 层的丢包仍会影响所有流。</li>
+          <li>HPACK 头部压缩：减少重复头部带来的带宽开销。</li>
+        </ul>
+        <h3>HTTP/3 的改变</h3>
+        <p>HTTP/3 把传输层换成 QUIC。每个流独立可靠传输，某个流丢包不再阻塞其他流；连接迁移让客户端在网络切换时不必重新握手。</p>
+      </section>
+
+      <section id="tls">
+        <h2>TLS：把信任变成默认设置</h2>
+        <p>SSL/TLS 在传输层之上建立加密通道，通过证书验证服务端身份，并用密钥协商生成会话密钥。它的演进史是一条不断移除弱算法、压缩握手延迟的路线。</p>
+        <ul>
+          <li>SSL 2.0/3.0 由网景设计，存在已知缺陷，现已全面弃用。</li>
+          <li>TLS 1.0/1.1 由 IETF 标准化，逐步淘汰 RC4、MD5 等不安全算法。</li>
+          <li>TLS 1.2 引入更灵活的密码套件协商，长期作为主流版本。</li>
+          <li>TLS 1.3 精简握手到 1-RTT，支持 0-RTT 恢复，同时移除过时特性。</li>
+        </ul>
+        <div class="fact">TLS 的普及让「默认加密」成为现实：它不仅保护数据内容，也成为判断站点可信度的基础信号。</div>
+      </section>
+
+      <section id="quic">
+        <h2>QUIC：在用户态重建传输层</h2>
+        <p>QUIC 基于 UDP 实现可靠传输、拥塞控制与 TLS 握手的一体化。它最初由 Google 作为实验协议推出，后被 IETF 采纳并拆分为 RFC 9000（传输）、RFC 9001（加密）与 RFC 9114（HTTP/3）等规范。</p>
+        <h3>主要机制</h3>
+        <ul>
+          <li><strong>连接标识</strong>：连接不再由四元组唯一确定，网络切换时可以迁移。</li>
+          <li><strong>独立流</strong>：单个流丢包不会阻塞同一连接上的其他流。</li>
+          <li><strong>合并握手</strong>：传输参数协商与 TLS 握手在同一轮次完成，降低首包延迟。</li>
+        </ul>
+        <p>代价是 UDP 在很多网络中受到更严格的限速或过滤，部署需要客户端、服务器与中间设备共同适配。</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>互联网协议演进史 · 中文资料站</span>
+      <a href="timeline.html">返回时间线 →</a>
+    </div>
+  </footer>
+</body>
+</html>
